@@ -1,0 +1,168 @@
+<!DOCTYPE html><html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Calculator Hub</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }body {
+  background: #0f172a;
+  color: white;
+  padding: 20px;
+}
+
+h1 {
+  text-align: center;
+  margin-bottom: 20px;
+  color: #38bdf8;
+}
+
+.container {
+  max-width: 500px;
+  margin: auto;
+}
+
+.card {
+  background: #1e293b;
+  padding: 20px;
+  border-radius: 16px;
+  margin-bottom: 20px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+}
+
+h2 {
+  margin-bottom: 15px;
+  color: #facc15;
+}
+
+input {
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 10px;
+  border: none;
+  border-radius: 10px;
+  font-size: 16px;
+}
+
+button {
+  width: 100%;
+  padding: 12px;
+  border: none;
+  border-radius: 10px;
+  background: #38bdf8;
+  color: black;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #0ea5e9;
+}
+
+.result {
+  margin-top: 12px;
+  font-size: 18px;
+  color: #4ade80;
+}
+
+footer {
+  text-align: center;
+  margin-top: 30px;
+  color: #94a3b8;
+}
+
+  </style>
+</head>
+<body>  <div class="container">
+    <h1>Smart Calculator Hub</h1><!-- Age Calculator -->
+<div class="card">
+  <h2>Age Calculator</h2>
+  <input type="date" id="dob" />
+  <button onclick="calculateAge()">Calculate Age</button>
+  <div class="result" id="ageResult"></div>
+</div>
+
+<!-- Percentage Calculator -->
+<div class="card">
+  <h2>Percentage Calculator</h2>
+  <input type="number" id="obtained" placeholder="Obtained Marks" />
+  <input type="number" id="total" placeholder="Total Marks" />
+  <button onclick="calculatePercentage()">Calculate Percentage</button>
+  <div class="result" id="percentageResult"></div>
+</div>
+
+<!-- EMI Calculator -->
+<div class="card">
+  <h2>EMI Calculator</h2>
+  <input type="number" id="loan" placeholder="Loan Amount" />
+  <input type="number" id="interest" placeholder="Interest Rate (%)" />
+  <input type="number" id="months" placeholder="Months" />
+  <button onclick="calculateEMI()">Calculate EMI</button>
+  <div class="result" id="emiResult"></div>
+</div>
+
+<!-- BMI Calculator -->
+<div class="card">
+  <h2>BMI Calculator</h2>
+  <input type="number" id="weight" placeholder="Weight (kg)" />
+  <input type="number" id="height" placeholder="Height (cm)" />
+  <button onclick="calculateBMI()">Calculate BMI</button>
+  <div class="result" id="bmiResult"></div>
+</div>
+
+  </div>  <footer>
+    Made with ❤️ by Smart Calculator Hub
+  </footer>  <script>
+    function calculateAge() {
+      const dob = new Date(document.getElementById('dob').value);
+      const today = new Date();
+
+      let age = today.getFullYear() - dob.getFullYear();
+      const monthDiff = today.getMonth() - dob.getMonth();
+
+      if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < dob.getDate())) {
+        age--;
+      }
+
+      document.getElementById('ageResult').innerText = `Your Age is ${age} years`;
+    }
+
+    function calculatePercentage() {
+      const obtained = parseFloat(document.getElementById('obtained').value);
+      const total = parseFloat(document.getElementById('total').value);
+
+      if (total === 0) {
+        document.getElementById('percentageResult').innerText = 'Total marks cannot be zero';
+        return;
+      }
+
+      const percentage = (obtained / total) * 100;
+      document.getElementById('percentageResult').innerText = `Percentage: ${percentage.toFixed(2)}%`;
+    }
+
+    function calculateEMI() {
+      const loan = parseFloat(document.getElementById('loan').value);
+      const interest = parseFloat(document.getElementById('interest').value) / 12 / 100;
+      const months = parseFloat(document.getElementById('months').value);
+
+      const emi = (loan * interest * Math.pow(1 + interest, months)) /
+                  (Math.pow(1 + interest, months) - 1);
+
+      document.getElementById('emiResult').innerText = `Monthly EMI: ₹${emi.toFixed(2)}`;
+    }
+
+    function calculateBMI() {
+      const weight = parseFloat(document.getElementById('weight').value);
+      const height = parseFloat(document.getElementById('height').value) / 100;
+
+      const bmi = weight / (height * height);
+
+      document.getElementById('bmiResult').innerText = `Your BMI is ${bmi.toFixed(2)}`;
+    }
+  </script></body>
+</html>
